@@ -31,7 +31,8 @@ def inicio(request):
     return render(request, 'core/inicio.html', contexto)
 
 
-# @login_required: NUEVO aquí; si no hay sesión, manda a LOGIN_URL en lugar de ejecutar la vista
+# MI EXPLICACIÓN: aquí uso filter(propietario=request.user) para que
+# cada usuario solo vea sus servicios y no los de los demás.
 @login_required
 # servicios: la vista del listado
 def servicios(request):
@@ -66,7 +67,9 @@ def crear_servicio(request):
     # render: dibuja la plantilla, pasándole el formulario (vacío o con errores)
     return render(request, 'core/servicio_form.html', {'form': form, 'titulo_pagina': 'Nuevo servicio'})
 
-# @login_required: solo usuarios con sesión pueden editar
+# MI EXPLICACIÓN: get_object_or_404 busca por id Y por dueño.
+# Si el servicio es de otra persona, no lo encuentra y sale 404.
+# Lo mismo pasa en eliminar_servicio.
 @login_required
 # pk: el id que viene en la URL /servicios/<pk>/editar/
 def editar_servicio(request, pk):
@@ -91,7 +94,8 @@ def editar_servicio(request, pk):
     return render(request, 'core/servicio_form.html', {'form': form, 'titulo_pagina': 'Editar servicio'})
 
 
-# @login_required: solo usuarios con sesión iniciada pueden borrar
+# MI EXPLICACIÓN: aquí uso filter(propietario=request.user) para que
+# cada usuario solo vea sus servicios y no los de los demás.
 @login_required
 # eliminar_servicio: recibe el pk (id) desde la URL /servicios/<pk>/eliminar/
 def eliminar_servicio(request, pk):
@@ -105,6 +109,7 @@ def eliminar_servicio(request, pk):
         return redirect('servicios')
     # si es GET, solo muestra la pantalla de "¿Seguro?"; todavía no borra nada
     return render(request, 'core/servicio_confirm_delete.html', {'servicio': servicio})
+
 # registro: la vista que atiende /registro/ (recibe la petición del navegador)
 def registro(request):
     # si el usuario envió el formulario (botón «Registrarme»), la petición llega como POST
