@@ -5,8 +5,8 @@ venv/
 # __pycache__/: archivos compilados que Python genera solo, no son código fuente
 __pycache__/
 
-# staticfiles/: NUEVO — carpeta que genera collectstatic; Render la crea de nuevo en cada deploy
+# staticfiles/: carpeta que genera collectstatic; Render la crea de nuevo en cada deploy
 staticfiles/
 
-# .env: el archivo con tus contraseñas reales, nunca debe llegar a GitHub
-.env.example
+# db.sqlite3: base local que Django crea sola; el proyecto usa MySQL en Aiven, no se sube
+db.sqlite3
