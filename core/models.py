@@ -5,8 +5,8 @@ from django.contrib.auth.models import User
 
 # class Servicio: se convierte en la tabla "core_servicio" dentro de MySQL
 class Servicio(models.Model):
-    # propietario: relaciona este servicio con el usuario dueño
-    # on_delete=CASCADE: si se borra ese usuario, se borran también sus servicios
+    # EL foreing key guarda quien es el dueño de cada servicio
+    #Asi cada servicio queda ligado a su usario
     propietario = models.ForeignKey(User, on_delete=models.CASCADE)
 
     # titulo: texto corto y obligatorio, máximo 120 caracteres
